@@ -1,0 +1,104 @@
+/* Aloka Weerasekera portfolio, typeset in the style of a LaTeX article */
+@font-face{font-family:LM;src:url(fonts/lmroman10-regular.woff2);font-display:swap}
+@font-face{font-family:LM;src:url(fonts/lmroman10-bold.woff2);font-weight:700;font-display:swap}
+@font-face{font-family:LM;src:url(fonts/lmroman10-italic.woff2);font-style:italic;font-display:swap}
+@font-face{font-family:LMTitle;src:url(fonts/lmroman17-regular.woff2);font-display:swap}
+@font-face{font-family:LMCaps;src:url(fonts/lmromancaps10-regular.woff2);font-display:swap}
+@font-face{font-family:LMMono;src:url(fonts/lmmono10-regular.woff2);font-display:swap}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%}
+body{background:#fff;color:#000;font:18.5px/1.5 LM,"Latin Modern Roman","Times New Roman",serif}
+main,.running,footer{width:min(100% - 44px,720px);margin-inline:auto}
+a{color:inherit;text-decoration:underline;text-decoration-thickness:.5px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid #000;outline-offset:3px}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:8px;top:8px;background:#fff;padding:8px;z-index:2}
+.running{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 24px;padding:22px 0 8px;border-bottom:.8px solid #000;font-size:16px}
+.running a{text-decoration:none;padding:4px 0}
+.running a:hover{text-decoration:underline}
+.running .name{font-style:italic}
+.running nav{display:flex;flex-wrap:wrap;gap:2px 20px}
+.title{text-align:center;padding:76px 0 44px}
+.title h1{font:400 clamp(30px,5.2vw,42px)/1.22 LMTitle,LM,serif;text-wrap:balance;margin-bottom:26px}
+.title .author{font-size:22px;margin-bottom:4px}
+.title p:last-child{margin-top:16px}
+.tt{font-family:LMMono,monospace;font-size:.94em;text-decoration:none;overflow-wrap:anywhere}
+.abstract{width:86%;margin:0 auto 40px;font-size:16.5px;line-height:1.45}
+.abstract h2{font-size:16.5px;text-align:center;margin:0 0 8px}
+.kw{margin-top:12px}
+h2,h3{font-weight:700;line-height:1.25;text-align:left}
+h2{font-size:26px;margin:54px 0 16px}
+h3{font-size:21px;margin:38px 0 12px}
+.n{display:inline-block;margin-right:1em}
+main p{text-align:justify;hyphens:auto}
+main p+p{text-indent:1.4em}
+.title p,.title p+p,.abstract p,.sub p{text-indent:0}
+.title p{text-align:center;hyphens:none}
+.date{font-family:LMCaps,LM,serif}
+figure{margin:30px 0 34px}
+figure img,figure svg{display:block;margin:auto;max-width:100%;height:auto;filter:grayscale(1)}
+figure svg{width:100%;font-family:LM,serif}
+figcaption{margin-top:14px;font-size:16.5px;line-height:1.4;text-align:center;text-wrap:balance}
+.portrait img{width:min(100%,460px)}
+.narrow img{width:min(100%,480px)}
+.sub{display:grid;grid-template-columns:1fr 1fr;gap:18px 16px}
+.sub img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.sub img[src*="conference"]{object-position:center 92%}
+sub{font-size:.7em;line-height:0;vertical-align:-.25em}
+main p .katex{font-size:1.02em}
+.lead .sub>div:first-child{grid-column:1/-1}
+.lead .sub>div:first-child img{aspect-ratio:800/448}
+main .sub p{text-align:center;font-size:16px;margin-top:6px;hyphens:none}
+.table figcaption{margin:0 0 12px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;margin:auto;font-size:17px;line-height:1.35;border-top:1.6px solid #000;border-bottom:1.6px solid #000}
+.wide table{width:100%}
+th,td{padding:5px 14px;text-align:left;vertical-align:top;font-variant-numeric:lining-nums}
+th{font-weight:400;border-bottom:.9px solid #000;padding-block:7px}
+tbody tr:first-child td{padding-top:9px}
+tbody tr:last-child td{padding-bottom:9px}
+th:first-child,td:first-child{padding-left:4px}
+th:last-child,td:last-child{padding-right:4px}
+.toc{margin:44px 0}
+.toc h2{margin:0 0 12px}
+.toc ol{list-style:none}
+.toc a{display:flex;align-items:baseline;text-decoration:none;padding:2px 0}
+.toc a:hover span:nth-child(2){text-decoration:underline}
+.toc i{flex:1;margin:0 8px;border-bottom:2px dotted #000;min-width:20px;transform:translateY(-3px);opacity:.55}
+.toc>ol>li{margin-top:8px}
+.toc>ol>li>a{font-weight:700}
+.toc>ol>li>a i{border:0}
+.toc ol ol{padding-left:1.6em}
+blockquote{margin:24px 9%;font-style:italic}
+blockquote p{text-align:center}
+.eq{display:grid;grid-template-columns:1fr auto;align-items:center;margin:20px 0;gap:10px}
+.eq>div{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.eq>span{padding-left:8px}
+.eq .katex-display{margin:0}
+.eq .katex{font-size:1.12em}
+.enum{margin:14px 0 14px 2.1em}
+.enum li{padding-left:.4em;margin:7px 0}
+.refs{list-style:none;font-size:17px}
+.refs li{display:grid;grid-template-columns:2em 1fr;margin:9px 0;scroll-margin-top:24px}
+.back{padding-top:22px}
+main .next{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:54px;text-align:left}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;margin-top:72px;padding:14px 0 44px;border-top:.8px solid #000;font-size:16px}
+footer a{margin-left:14px}
+footer a:first-child{margin-left:0}
+@media (min-width:1000px){.wide{margin-inline:-70px}.wide.table{margin-inline:-20px}}
+@media (max-width:600px){
+body{font-size:17.5px}
+main p{text-align:left;hyphens:manual}
+.title{padding:48px 0 34px}
+.abstract{width:100%}
+.running{font-size:15px}.running nav{gap:2px 12px}
+h2{font-size:23px;margin-top:44px}h3{font-size:20px}
+.sub{gap:14px 10px}
+th,td{padding-inline:7px}
+table{font-size:15.5px}
+blockquote{margin-inline:0}
+.eq .katex{font-size:.92em}
+}
+@media print{.running,.skip,.back,.next,footer{display:none}body{font-size:10.5pt}.wide{margin-inline:0}figure{break-inside:avoid}h2,h3{break-after:avoid}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

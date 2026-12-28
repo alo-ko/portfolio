@@ -1,0 +1,2 @@
+Latin Modern fonts: GUST Font License, https://www.gust.org.pl/projects/e-foundry/latin-modern (converted to WOFF2).
+KaTeX and its fonts: MIT License, https://katex.org
